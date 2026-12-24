@@ -1,3 +1,15 @@
+###############################################################################
+###                                                                         ###
+### Typical Use:  Main program entry point for the Fund Lookthrough Tool.   ###
+###                                                                         ###
+###               GUI is called, user provides input CSV and output is      ###
+###               a lookthrough of funds to individual stocks per symbol    ###
+###               with option to append all symbols into a single flat      ###
+###               table.                                                    ###
+###                                                                         ###
+###                                      trustbutv3ify - 2026/12/24         ###
+###############################################################################
+
 import os
 import pandas as pd
 import tkinter as tk
