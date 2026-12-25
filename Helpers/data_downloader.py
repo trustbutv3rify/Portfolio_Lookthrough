@@ -4,7 +4,7 @@ from pathlib import Path
 from datetime import datetime
 
 SEC_HEADERS = {
-    "User-Agent": "PortfolioLookThrough contact@example.com",
+    "User-Agent": "PortfolioLookThrough contact@example.com", #<---- Put your contact email here
     "Accept-Encoding": "gzip, deflate",
     "Host": "www.sec.gov",
 }
