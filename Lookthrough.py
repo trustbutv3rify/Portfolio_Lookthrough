@@ -26,12 +26,6 @@ from Helpers.data_downloader import SECDownloader
 from Helpers.transform_data import transform_data
 from Helpers.flatten import flatten
 
-SEC_HEADERS = {
-    "User-Agent": "PortfolioLookThrough contact@example.com",
-    "Accept-Encoding": "gzip, deflate",
-    "Host": "www.sec.gov",
-}
-
 def clean_id(val):
     """Normalize IDs by stripping whitespace and removing .0 from numeric strings."""
     if pd.isna(val):
