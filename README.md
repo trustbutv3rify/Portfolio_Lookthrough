@@ -34,6 +34,8 @@ A standard CSV file containing at least the following columns:
 - `Symbol`: The stock ticker or fund class name (e.g., "VGT", "VTI", "QQQ").
   - *Note:* The tool normalizes text by stripping whitespace and removing non-alphanumeric characters before matching against SEC data.
 
+There is the ability to manually add ticker symbols and their Series ID as key : value pairs into the `Lookthrough.py` file, if desired.  Examples are in the file.
+
 ## 📤 Outputs
 
 Depending on the GUI options selected, the following files will be generated in the **Output Directory**:
