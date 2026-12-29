@@ -163,17 +163,47 @@ class LookthroughApp:
             input_df = pd.read_csv(input_path, index_col=False)
             if 'Symbol' not in input_df.columns:
                 raise ValueError("Input CSV must contain a 'Symbol' column.")
+
+            # 1. Manual overrides for funds whose SEC Class Ticker field is blank
+            MANUAL_SERIES_MAP = {
+                "SGDLX": "S000067147",  # Sprott Gold Equity Fund (Investor Class)
+                "SGDIX": "S000067147",  # Sprott Gold Equity Fund (Institutional Class)
+            }
+
+            # 2. Money market funds (Form N-MFP filers, exempt from N-PORT) & brokerage cash rows
+            CASH_EQUIVALENT_SYMBOLS = {
+                "SPAXX",
+                "FDRXX",
+                "FZFXX",
+                "VMFXX",
+                "SWVXX",
+                "PENDING ACTIVITY",
+            }
             
             symbols = input_df['Symbol'].dropna().unique().tolist()
             series_class_df = pd.read_csv(series_class_path)
+            series_class_df["clean_ticker"] = (
+                series_class_df["Class Ticker"].fillna("").astype(str).apply(normalize_text)
+            )
             
             mapping = {}
             not_found = []
+            cash_symbols = []
             for sym in symbols:
                 clean_sym = normalize_text(sym)
-                match = series_class_df[series_class_df['Class Ticker'].astype(str).str.upper() == clean_sym]
+
+                if clean_sym in CASH_EQUIVALENT_SYMBOLS:
+                    cash_symbols.append(clean_sym)
+                    continue
+
+                if clean_sym in MANUAL_SERIES_MAP:
+                    mapping[clean_sym] = MANUAL_SERIES_MAP[clean_sym]
+                    continue
+
+                match = series_class_df[series_class_df["clean_ticker"] == clean_sym]
+
                 if not match.empty:
-                    mapping[clean_sym] = str(match.iloc[0]['Series ID'])
+                    mapping[clean_sym] = str(match.iloc[0]["Series ID"]).strip()
                 else:
                     not_found.append(str(sym))
             
